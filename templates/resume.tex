@@ -1,0 +1,72 @@
+% One-page, single-column, ATS-conscious resume template.
+% Compile with XeLaTeX. Python should replace the {{TOKENS}} below with
+% LaTeX-escaped text and generated section markup. Do not ask the LLM to
+% produce LaTeX; it should produce structured JSON only.
+
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[letterpaper,margin=0.55in,top=0.48in,bottom=0.48in]{geometry}
+\usepackage{fontspec}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ifthen}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+\urlstyle{same}
+
+% Compact but readable section styling.
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-3pt}\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\setlist[itemize]{leftmargin=1.15em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+
+% Reusable experience layout. Dates are right-aligned; all text remains
+% selectable/searchable in the resulting PDF.
+\newcommand{\resumeRole}[4]{%
+  \textbf{#1} \hfill {\small #3}\\[-1pt]
+  \textit{#2}\hfill {\small #4}\\[-3pt]
+}
+\newcommand{\resumeBulletListStart}{\begin{itemize}}
+\newcommand{\resumeBulletListEnd}{\end{itemize}\vspace{2pt}}
+\newcommand{\resumeBullet}[1]{\item #1}
+\newcommand{\skillLine}[2]{\textbf{#1:} #2\\}
+
+% Dynamically injected by the Python renderer.
+{{FONT_SIZE_COMMANDS}}
+
+\begin{document}
+\small
+
+% Header
+{\LARGE\bfseries {{FULL_NAME}}}\\[-1pt]
+{{CONTACT_LINE}}
+\vspace{3pt}
+
+% Summary
+\section*{Professional Summary}
+{{SUMMARY}}
+
+% Experience
+\section*{Professional Experience}
+{{EXPERIENCE}}
+
+% Skills
+\section*{Technical Skills}
+{{SKILLS}}
+
+% Education and credentials
+\section*{Education \& Certifications}
+{{EDUCATION}}
+
+% Publications
+\section*{Publications}
+{{PUBLICATIONS}}
+
+\end{document}
